@@ -1,3 +1,4 @@
+import './global.css';
 import React, { useCallback } from 'react';
 import { View, StatusBar as RNStatusBar, Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
