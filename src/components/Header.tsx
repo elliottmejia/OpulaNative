@@ -1,17 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
-  Modal,
-  Pressable,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAppContext } from '../context';
-import { themes, colors, typography, spacing, shadows } from '../theme';
+import { themes, colors, typography, spacing } from '../theme';
 import { RootStackParamList } from '../types';
 import { Image } from 'expo-image';
 
@@ -27,7 +25,6 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
   const { state, dispatch } = useAppContext();
   const navigation = useNavigation<NavigationProp>();
   const theme = themes[state.theme];
-  const [showCartMenu, setShowCartMenu] = useState(false);
 
   const handleBack = () => {
     if (navigation.canGoBack()) {
@@ -45,9 +42,8 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
     dispatch({ type: 'TOGGLE_SETTINGS_MENU' });
   };
 
-  const handleCartMenuOption = (screen: keyof RootStackParamList) => {
-    setShowCartMenu(false);
-    navigation.navigate(screen as any);
+  const handleCart = () => {
+    navigation.navigate('Checkout');
   };
 
   const handleBookmarks = () => {
@@ -103,7 +99,7 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
       </View>
 
       <View style={styles.rightSection}>
-        <TouchableOpacity onPress={() => setShowCartMenu(true)} style={styles.iconButton}>
+        <TouchableOpacity onPress={handleCart} style={styles.iconButton}>
           <Ionicons name="cart-outline" size={24} color={theme.colors.text} />
           {state.cart.length > 0 && (
             <View style={styles.badge}>
@@ -118,37 +114,6 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
 
         {showSettings && renderAvatar()}
       </View>
-
-      {/* Cart Menu Modal */}
-      <Modal
-        visible={showCartMenu}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowCartMenu(false)}
-      >
-        <Pressable style={styles.modalOverlay} onPress={() => setShowCartMenu(false)}>
-          <View style={[styles.menuContainer, { backgroundColor: theme.colors.card }]}>
-            <TouchableOpacity
-              style={styles.menuItem}
-              onPress={() => handleCartMenuOption('Checkout')}
-            >
-              <Text style={[styles.menuText, { color: theme.colors.text }]}>Shopping Cart</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.menuItem}
-              onPress={() => handleCartMenuOption('ActiveOrders')}
-            >
-              <Text style={[styles.menuText, { color: theme.colors.text }]}>Active Orders</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.menuItem}
-              onPress={() => handleCartMenuOption('AllOrders')}
-            >
-              <Text style={[styles.menuText, { color: theme.colors.text }]}>All Orders</Text>
-            </TouchableOpacity>
-          </View>
-        </Pressable>
-      </Modal>
     </View>
   );
 }
@@ -215,26 +180,5 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontSize: 10,
     fontWeight: 'bold',
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'flex-start',
-    alignItems: 'flex-end',
-    paddingTop: 80,
-    paddingRight: spacing[4],
-  },
-  menuContainer: {
-    borderRadius: 12,
-    padding: spacing[2],
-    minWidth: 160,
-    ...shadows.lg,
-  },
-  menuItem: {
-    paddingVertical: spacing[3],
-    paddingHorizontal: spacing[4],
-  },
-  menuText: {
-    fontSize: typography.fontSize.sm,
   },
 });

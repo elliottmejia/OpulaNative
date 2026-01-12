@@ -15,5 +15,4 @@ export { default as ExclusiveDetailScreen } from './ExclusiveDetailScreen';
 export { default as UserProfileScreen } from './UserProfileScreen';
 export { default as LoginSignUpScreen } from './LoginSignUpScreen';
 export { default as SignUpScreen } from './SignUpScreen';
-export { default as ActiveOrdersScreen } from './ActiveOrdersScreen';
-export { default as AllOrdersScreen } from './AllOrdersScreen';
+export { default as OrdersScreen } from './OrdersScreen';

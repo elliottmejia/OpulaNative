@@ -207,8 +207,7 @@ export type RootStackParamList = {
   UserProfile: undefined;
   LoginSignUp: undefined;
   SignUp: undefined;
-  ActiveOrders: undefined;
-  AllOrders: undefined;
+  Orders: undefined;
 };
 
 export type MainTabParamList = {

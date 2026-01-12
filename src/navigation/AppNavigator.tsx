@@ -26,8 +26,7 @@ import ExclusiveDetailScreen from '../screens/ExclusiveDetailScreen';
 import UserProfileScreen from '../screens/UserProfileScreen';
 import LoginSignUpScreen from '../screens/LoginSignUpScreen';
 import SignUpScreen from '../screens/SignUpScreen';
-import ActiveOrdersScreen from '../screens/ActiveOrdersScreen';
-import AllOrdersScreen from '../screens/AllOrdersScreen';
+import OrdersScreen from '../screens/OrdersScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -118,8 +117,7 @@ export default function AppNavigator() {
         <Stack.Screen name="UserProfile" component={UserProfileScreen} />
         <Stack.Screen name="LoginSignUp" component={LoginSignUpScreen} />
         <Stack.Screen name="SignUp" component={SignUpScreen} />
-        <Stack.Screen name="ActiveOrders" component={ActiveOrdersScreen} />
-        <Stack.Screen name="AllOrders" component={AllOrdersScreen} />
+        <Stack.Screen name="Orders" component={OrdersScreen} />
       </Stack.Navigator>
       
       {/* Modals - rendered inside NavigationContainer so they can use navigation */}

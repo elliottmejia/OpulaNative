@@ -49,6 +49,11 @@ export default function SettingsMenu() {
     navigation.navigate('UserDashboard', {});
   };
 
+  const handleOrders = () => {
+    handleClose();
+    navigation.navigate('Orders');
+  };
+
   const handleThemeToggle = () => {
     dispatch({ type: 'TOGGLE_DARK_MODE' });
   };
@@ -100,6 +105,17 @@ export default function SettingsMenu() {
                   <Ionicons name="grid-outline" size={20} color={theme.colors.text} />
                   <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
                     Dashboard
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
+              </TouchableOpacity>
+
+              {/* Orders */}
+              <TouchableOpacity style={styles.menuItem} onPress={handleOrders}>
+                <View style={styles.menuItemContent}>
+                  <Ionicons name="receipt-outline" size={20} color={theme.colors.text} />
+                  <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
+                    Orders
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
