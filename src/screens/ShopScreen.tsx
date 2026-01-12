@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     marginTop: spacing[4],
   },
   sectionTitle: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize.xl,
     marginBottom: spacing[4],
     paddingHorizontal: spacing[4],

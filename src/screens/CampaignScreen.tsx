@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing[2],
   },
   title: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['2xl'],
     fontWeight: typography.fontWeight.bold,
   },
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     paddingTop: 0,
   },
   sectionTitle: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize.lg,
     marginBottom: spacing[4],
   },

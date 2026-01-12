@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[4],
   },
   title: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize.xl,
     marginVertical: spacing[4],
   },

@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   logo: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: 80,
     color: colors.white,
     letterSpacing: typography.letterSpacing.tight,

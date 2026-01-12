@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     padding: spacing[4],
   },
   title: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['2xl'],
     fontWeight: typography.fontWeight.bold,
     marginBottom: spacing[3],

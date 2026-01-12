@@ -46,7 +46,7 @@ export default function AllOrdersScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollView: { flex: 1, paddingHorizontal: spacing[4] },
-  title: { fontFamily: 'serif', fontSize: typography.fontSize['2xl'], marginVertical: spacing[4] },
+  title: { fontFamily: typography.fontFamily.serif, fontSize: typography.fontSize['2xl'], marginVertical: spacing[4] },
   emptyState: { alignItems: 'center', paddingTop: spacing[16] },
   emptyText: { fontSize: typography.fontSize.xl, fontWeight: typography.fontWeight.semibold, marginTop: spacing[4] },
   emptySubtext: { fontSize: typography.fontSize.base, marginTop: spacing[2] },

@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   brandName: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['2xl'],
     fontWeight: typography.fontWeight.bold,
   },
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     marginTop: spacing[6],
   },
   sectionTitle: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize.xl,
     marginBottom: spacing[4],
     paddingHorizontal: spacing[4],

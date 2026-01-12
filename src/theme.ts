@@ -105,7 +105,9 @@ export const themes: Record<ThemeType, Theme> = {
 export const typography = {
   fontFamily: {
     sans: undefined, // Use system font
-    didot: undefined, // Will use system serif as fallback
+    serif: 'Tinos_400Regular',
+    serifItalic: 'Tinos_400Regular_Italic',
+    serifBold: 'Tinos_700Bold',
   },
   fontSize: {
     xs: 12,
@@ -214,9 +216,8 @@ export const createThemedStyles = (theme: Theme) => StyleSheet.create({
   // Text styles
   heading: {
     fontSize: typography.fontSize.xl,
-    fontWeight: typography.fontWeight.bold,
     color: theme.colors.text,
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serifBold,
   },
   subheading: {
     fontSize: typography.fontSize.lg,

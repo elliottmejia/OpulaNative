@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     marginTop: spacing[4],
   },
   title: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['2xl'],
     marginBottom: spacing[2],
   },
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     padding: spacing[4],
   },
   exclusiveName: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize.lg,
     fontWeight: typography.fontWeight.semibold,
     marginBottom: spacing[2],

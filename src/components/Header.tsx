@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   logo: {
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['3xl'],
     fontWeight: typography.fontWeight.normal,
     letterSpacing: typography.letterSpacing.wide,

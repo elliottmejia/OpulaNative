@@ -108,7 +108,7 @@ export default function LoginSignUpScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { flex: 1, paddingHorizontal: spacing[6], paddingTop: spacing[8] },
-  title: { fontFamily: 'serif', fontSize: typography.fontSize['3xl'], textAlign: 'center', marginBottom: spacing[2] },
+  title: { fontFamily: typography.fontFamily.serif, fontSize: typography.fontSize['3xl'], textAlign: 'center', marginBottom: spacing[2] },
   subtitle: { fontSize: typography.fontSize.base, textAlign: 'center', marginBottom: spacing[8] },
   inputContainer: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing[4], paddingVertical: spacing[3], borderRadius: borderRadius.lg, marginBottom: spacing[4], gap: spacing[3] },
   input: { flex: 1, fontSize: typography.fontSize.base },

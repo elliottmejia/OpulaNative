@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.white,
-    fontFamily: 'serif',
+    fontFamily: typography.fontFamily.serif,
     fontSize: typography.fontSize['2xl'],
     fontWeight: typography.fontWeight.bold,
     textShadowColor: 'rgba(0,0,0,0.5)',
