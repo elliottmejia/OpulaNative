@@ -101,6 +101,8 @@ export default function AppNavigator() {
           headerShown: false,
           contentStyle: { backgroundColor: theme.colors.background },
           animation: 'slide_from_right',
+          gestureEnabled: true,
+          fullScreenGestureEnabled: true,
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
