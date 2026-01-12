@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAppContext } from '../context';
 import { themes, colors } from '../theme';
 import { RootStackParamList, MainTabParamList } from '../types';
+import { SearchModal, SettingsMenu } from '../components';
 
 // Screens
 import SplashScreen from '../screens/SplashScreen';
@@ -118,6 +119,10 @@ export default function AppNavigator() {
         <Stack.Screen name="ActiveOrders" component={ActiveOrdersScreen} />
         <Stack.Screen name="AllOrders" component={AllOrdersScreen} />
       </Stack.Navigator>
+      
+      {/* Modals - rendered inside NavigationContainer so they can use navigation */}
+      <SearchModal />
+      <SettingsMenu />
     </NavigationContainer>
   );
 }
