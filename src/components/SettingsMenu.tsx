@@ -5,15 +5,17 @@ import {
   TouchableOpacity,
   StyleSheet,
   Modal,
-  ScrollView,
   Pressable,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppContext } from '../context';
 import { themes, colors, typography, spacing, borderRadius, shadows } from '../theme';
 import { RootStackParamList } from '../types';
+
+const HEADER_HEIGHT = 70;
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -21,6 +23,7 @@ export default function SettingsMenu() {
   const { state, dispatch } = useAppContext();
   const navigation = useNavigation<NavigationProp>();
   const theme = themes[state.theme];
+  const insets = useSafeAreaInsets();
 
   const handleClose = () => {
     dispatch({ type: 'TOGGLE_SETTINGS_MENU' });
@@ -61,73 +64,71 @@ export default function SettingsMenu() {
       transparent
       onRequestClose={handleClose}
     >
-      <Pressable style={styles.overlay} onPress={handleClose}>
+      <Pressable style={[styles.overlay, { paddingTop: insets.top + HEADER_HEIGHT }]} onPress={handleClose}>
         <View style={[styles.menu, { backgroundColor: theme.colors.card }]}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {/* Theme Toggle */}
-            <TouchableOpacity style={styles.menuItem} onPress={handleThemeToggle}>
-              <View style={styles.menuItemContent}>
-                <Ionicons 
-                  name={state.theme === 'light' ? 'sunny' : 'moon'} 
-                  size={20} 
-                  color={theme.colors.text} 
-                />
-                <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
-                  Theme: {themeLabel}
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
-            </TouchableOpacity>
+          {/* Theme Toggle */}
+          <TouchableOpacity style={styles.menuItem} onPress={handleThemeToggle}>
+            <View style={styles.menuItemContent}>
+              <Ionicons 
+                name={state.theme === 'light' ? 'sunny' : 'moon'} 
+                size={20} 
+                color={theme.colors.text} 
+              />
+              <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
+                Theme: {themeLabel}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
+          </TouchableOpacity>
 
-            {state.isAuthenticated ? (
-              <>
-                {/* Profile */}
-                <TouchableOpacity style={styles.menuItem} onPress={handleProfile}>
-                  <View style={styles.menuItemContent}>
-                    <Ionicons name="person-outline" size={20} color={theme.colors.text} />
-                    <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
-                      Profile
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
-                </TouchableOpacity>
+          {state.isAuthenticated ? (
+            <>
+              {/* Profile */}
+              <TouchableOpacity style={styles.menuItem} onPress={handleProfile}>
+                <View style={styles.menuItemContent}>
+                  <Ionicons name="person-outline" size={20} color={theme.colors.text} />
+                  <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
+                    Profile
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
+              </TouchableOpacity>
 
-                {/* Dashboard */}
-                <TouchableOpacity style={styles.menuItem} onPress={handleDashboard}>
-                  <View style={styles.menuItemContent}>
-                    <Ionicons name="grid-outline" size={20} color={theme.colors.text} />
-                    <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
-                      Dashboard
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
-                </TouchableOpacity>
+              {/* Dashboard */}
+              <TouchableOpacity style={styles.menuItem} onPress={handleDashboard}>
+                <View style={styles.menuItemContent}>
+                  <Ionicons name="grid-outline" size={20} color={theme.colors.text} />
+                  <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
+                    Dashboard
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
+              </TouchableOpacity>
 
-                {/* Logout */}
-                <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
-                  <View style={styles.menuItemContent}>
-                    <Ionicons name="log-out-outline" size={20} color={colors.red600} />
-                    <Text style={[styles.menuItemText, { color: colors.red600 }]}>
-                      Sign Out
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </>
-            ) : (
-              <>
-                {/* Login */}
-                <TouchableOpacity style={styles.menuItem} onPress={handleLogin}>
-                  <View style={styles.menuItemContent}>
-                    <Ionicons name="log-in-outline" size={20} color={theme.colors.text} />
-                    <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
-                      Sign In
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
-                </TouchableOpacity>
-              </>
-            )}
-          </ScrollView>
+              {/* Logout */}
+              <TouchableOpacity style={[styles.menuItem, styles.lastMenuItem]} onPress={handleLogout}>
+                <View style={styles.menuItemContent}>
+                  <Ionicons name="log-out-outline" size={20} color={colors.red600} />
+                  <Text style={[styles.menuItemText, { color: colors.red600 }]}>
+                    Sign Out
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              {/* Login */}
+              <TouchableOpacity style={[styles.menuItem, styles.lastMenuItem]} onPress={handleLogin}>
+                <View style={styles.menuItemContent}>
+                  <Ionicons name="log-in-outline" size={20} color={theme.colors.text} />
+                  <Text style={[styles.menuItemText, { color: theme.colors.text }]}>
+                    Sign In
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={theme.colors.textMuted} />
+              </TouchableOpacity>
+            </>
+          )}
         </View>
       </Pressable>
     </Modal>
@@ -140,13 +141,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-start',
     alignItems: 'flex-end',
-    paddingTop: 100,
     paddingRight: spacing[4],
   },
   menu: {
     borderRadius: borderRadius.lg,
     minWidth: 200,
     maxWidth: 280,
+    paddingVertical: spacing[1],
     ...shadows.xl,
   },
   menuItem: {
@@ -157,6 +158,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[4],
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: 'rgba(255,255,255,0.1)',
+  },
+  lastMenuItem: {
+    borderBottomWidth: 0,
   },
   menuItemContent: {
     flexDirection: 'row',

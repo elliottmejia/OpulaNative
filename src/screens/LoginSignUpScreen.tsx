@@ -16,8 +16,8 @@ export default function LoginSignUpScreen() {
   const navigation = useNavigation<NavigationProp>();
   const theme = themes[state.theme];
   
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('test@opula.test');
+  const [password, setPassword] = useState('Test1234');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = () => {
