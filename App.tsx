@@ -1,21 +1,44 @@
 import React, { useCallback } from 'react';
-import { View } from 'react-native';
+import { View, StatusBar as RNStatusBar, Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts, Tinos_400Regular, Tinos_400Regular_Italic, Tinos_700Bold } from '@expo-google-fonts/tinos';
 import * as SplashScreen from 'expo-splash-screen';
 import { AppProvider, useAppContext } from './src/context';
 import { AppNavigator } from './src/navigation';
 import { Toast } from './src/components';
+import { themes } from './src/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 function AppContent() {
   const { state } = useAppContext();
+  const insets = useSafeAreaInsets();
+  const theme = themes[state.theme];
   
   return (
     <>
+      {/* Status bar background matching header */}
+      <View 
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: insets.top,
+          backgroundColor: theme.colors.headerBg,
+          zIndex: 1000,
+        }}
+      />
+      {/* React Native StatusBar for Android backgroundColor */}
+      {Platform.OS === 'android' && (
+        <RNStatusBar
+          backgroundColor={theme.colors.headerBg}
+          barStyle={state.theme === 'light' ? 'dark-content' : 'light-content'}
+        />
+      )}
+      {/* Expo StatusBar for iOS icon styling */}
       <StatusBar style={state.theme === 'light' ? 'dark' : 'light'} />
       <AppNavigator />
       <Toast />
