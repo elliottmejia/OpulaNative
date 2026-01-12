@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
+// Color utility functions
+
 export const colors = {
   // Brand colors
   opulaGold: '#B8860B',
