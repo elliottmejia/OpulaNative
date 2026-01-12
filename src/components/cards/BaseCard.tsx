@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { View, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
 import { useAppContext } from '../../context';
-import { themes, borderRadius, shadows, spacing } from '../../theme';
+import { themes, borderRadius, shadows, spacing, colors } from '../../theme';
 
 interface BaseCardProps {
   children: ReactNode;
@@ -41,7 +41,9 @@ export default function BaseCard({
   const shadowStyle = variant === 'elevated' ? shadows.lg : variant === 'interactive' ? shadows.md : shadows.sm;
 
   const cardStyle: ViewStyle = {
-    backgroundColor: theme.colors.card,
+    backgroundColor: variant === 'elevated' && state.theme === 'light'
+      ? colors.gray200
+      : theme.colors.card,
     borderRadius: roundedValue,
     padding: paddingValue,
     ...shadowStyle,

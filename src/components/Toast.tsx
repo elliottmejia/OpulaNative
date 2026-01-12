@@ -89,7 +89,11 @@ export default function Toast() {
         style={[
           styles.container,
           { 
-            backgroundColor: isDark ? colors.white : 'rgba(0, 0, 0, 0.9)',
+            backgroundColor: isDark 
+              ? colors.white 
+              : state.theme === 'light' 
+                ? colors.gray800 
+                : 'rgba(0, 0, 0, 0.9)',
           },
           {
             opacity: fadeAnim,

@@ -84,7 +84,9 @@ export default function SearchModal() {
       <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
         {/* Header */}
         <View style={[styles.header, { borderBottomColor: theme.colors.border }]}>
-          <View style={[styles.searchBox, { backgroundColor: theme.colors.card }]}>
+          <View style={[styles.searchBox, { 
+            backgroundColor: state.theme === 'light' ? colors.gray100 : theme.colors.card 
+          }]}>
             <Ionicons name="search" size={20} color={theme.colors.textMuted} />
             <TextInput
               style={[styles.searchInput, { color: theme.colors.text }]}

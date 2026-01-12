@@ -70,7 +70,9 @@ export default function SettingsMenu() {
       onRequestClose={handleClose}
     >
       <Pressable style={[styles.overlay, { paddingTop: insets.top + HEADER_HEIGHT }]} onPress={handleClose}>
-        <View style={[styles.menu, { backgroundColor: theme.colors.card }]}>
+        <View style={[styles.menu, { 
+          backgroundColor: state.theme === 'light' ? colors.gray100 : theme.colors.card 
+        }]}>
           {/* Theme Toggle */}
           <TouchableOpacity style={styles.menuItem} onPress={handleThemeToggle}>
             <View style={styles.menuItemContent}>
