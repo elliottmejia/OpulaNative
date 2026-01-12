@@ -25,38 +25,43 @@ export default function BrandsScreen() {
     navigation.navigate('BrandDetail', { brandId: brand.id });
   };
 
-  const renderBrand = ({ item }: { item: Brand }) => (
-    <TouchableOpacity
-      style={[
-        styles.brandCard,
-        { backgroundColor: theme.colors.card },
-        item.disabled && styles.disabled,
-      ]}
-      onPress={() => handleBrandPress(item)}
-      activeOpacity={0.8}
-    >
-      {item.logo ? (
-        <Image
-          source={{ uri: item.logo }}
-          style={styles.brandLogo}
-          contentFit="contain"
-          transition={300}
-        />
-      ) : (
-        <View style={styles.placeholderLogo}>
-          <Text style={[styles.placeholderText, { color: theme.colors.text }]}>
-            {item.name.charAt(0)}
-          </Text>
-        </View>
-      )}
-      <Text 
-        style={[styles.brandName, { color: theme.colors.text }]} 
-        numberOfLines={2}
+  const renderBrand = ({ item }: { item: Brand }) => {
+    const hasLogo = item.logo || item.localLogo;
+    const logoSource = item.localLogo || { uri: item.logo };
+    
+    return (
+      <TouchableOpacity
+        style={[
+          styles.brandCard,
+          { backgroundColor: theme.colors.card },
+          item.disabled && styles.disabled,
+        ]}
+        onPress={() => handleBrandPress(item)}
+        activeOpacity={0.8}
       >
-        {item.name}
-      </Text>
-    </TouchableOpacity>
-  );
+        {hasLogo ? (
+          <Image
+            source={logoSource}
+            style={styles.brandLogo}
+            contentFit="contain"
+            transition={300}
+          />
+        ) : (
+          <View style={styles.placeholderLogo}>
+            <Text style={[styles.placeholderText, { color: theme.colors.text }]}>
+              {item.name.charAt(0)}
+            </Text>
+          </View>
+        )}
+        <Text 
+          style={[styles.brandName, { color: theme.colors.text }]} 
+          numberOfLines={2}
+        >
+          {item.name}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]} edges={['top']}>

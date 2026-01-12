@@ -60,11 +60,29 @@ export interface OnDemandVideo {
   disabled?: boolean;
 }
 
+export interface BrandSection {
+  type: 'header' | 'image' | 'video' | 'text' | 'product-cta';
+  title?: string;
+  subtitle?: string;
+  imageUrl?: string;
+  localImage?: any; // For local require() images
+  caption?: string;
+  videoUrl?: string;
+}
+
 export interface Brand {
   id: string;
   name: string;
   logo: string;
+  localLogo?: any; // For local require() logos
   disabled?: boolean;
+  // Custom brand page fields
+  heroImage?: string;
+  localHeroImage?: any; // For local require() hero images
+  description?: string;
+  redirectToBrand?: string; // For brands that should redirect to another brand page
+  sections?: BrandSection[];
+  featuredProductId?: string;
 }
 
 export interface Campaign {

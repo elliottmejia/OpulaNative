@@ -1,4 +1,4 @@
-import { Product, LiveVideo, OnDemandVideo, Brand, Campaign, Exclusive, Event, User, BrandMetric, SystemMetric, Message } from './types';
+import { Product, LiveVideo, OnDemandVideo, Brand, Campaign, Exclusive, Event, User, BrandMetric, SystemMetric, Message, BrandSection } from './types';
 
 export const mockAvatars = [
   { id: 'avatar-01', name: 'Alice', src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop' },
@@ -11,8 +11,92 @@ export const mockAvatars = [
 
 export const mockLuxuryBrands = ['Gucci', 'Prada', 'Cartier', 'Hermès', 'Rolex', 'Burberry', 'Mont Blanc', 'Tiffany', 'Bulgari', 'Louis Vuitton', 'Chanel', 'Dior', 'Belantina', 'Patek Philippe', 'La Mer', 'Goldman Sachs', 'Ritz-Carlton', 'White Desert'];
 
+// Tradecraft/Gentleman Spy image assets
+export const tradecraftImages = {
+  carouselTradecraft: require('../assets/images/brands/tradecraft/01_carousel_tradecraft.png'),
+  heroMoviePoster: require('../assets/images/brands/tradecraft/02_hero_movie_poster.png'),
+  charlieNamingCard: require('../assets/images/brands/tradecraft/03_charlie_naming_card.png'),
+  roryNamingCard: require('../assets/images/brands/tradecraft/04_rory_naming_card.png'),
+  tradecraftOnset: require('../assets/images/brands/tradecraft/05_tradecraft_onset.png'),
+  charlieMovieStill: require('../assets/images/brands/tradecraft/06_charlie_movie_still.png'),
+  behindTheScenes: require('../assets/images/brands/tradecraft/07_behind_the_scenes.png'),
+  charlieInCar: require('../assets/images/brands/tradecraft/08_charlie_in_car.png'),
+  tradecraftAdActor: require('../assets/images/brands/tradecraft/09_tradecraft_ad_actor.png'),
+  roryTradecraft: require('../assets/images/brands/tradecraft/10_rory_tradecraft.png'),
+  tradecraftOpenBox: require('../assets/images/brands/tradecraft/11_tradecraft_open_box.png'),
+};
+
+// Gentleman Spy brand page sections
+const gentlemanSpySections: BrandSection[] = [
+  { type: 'header', title: 'About The Movie' },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.charlieNamingCard,
+    caption: 'Charlie - International Man of Mystery'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.roryNamingCard,
+    caption: 'Rory - The Love Interest'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.tradecraftOnset,
+    caption: 'Tradecraft - The Signature Scent'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.charlieMovieStill,
+    caption: 'Charlie in Action'
+  },
+  { type: 'header', title: 'In Theaters Soon', subtitle: 'Exclusive Content Available Now Only On Opula' },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.behindTheScenes,
+    caption: 'Behind The Scenes'
+  },
+  { type: 'header', title: 'Now Available Exclusively On Opula', subtitle: 'Tradecraft Limited Edition Collector\'s Cologne for men, as featured in "Gentleman Spy"' },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.charlieInCar,
+    caption: 'Charlie with his beloved Tradecraft in his sportscar'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.tradecraftAdActor,
+    caption: 'Charlie with Tradecraft'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.roryTradecraft,
+    caption: 'Rory falls in love with Tradecraft'
+  },
+  { 
+    type: 'image', 
+    localImage: tradecraftImages.tradecraftOpenBox,
+    caption: 'Tradecraft Limited Edition Collector\'s Cologne'
+  },
+  { type: 'product-cta' },
+];
+
 export const mockBrands: Brand[] = [
-  { id: 'brand-tradecraft', name: 'Tradecraft', logo: '' },
+  { 
+    id: 'brand-gentleman-spy', 
+    name: 'Gentleman Spy', 
+    logo: '',
+    localHeroImage: tradecraftImages.heroMoviePoster,
+    description: 'Romantic Spy Comedy - Coming Soon to Theaters',
+    sections: gentlemanSpySections,
+    featuredProductId: 'prod-tradecraft',
+  },
+  { 
+    id: 'brand-tradecraft', 
+    name: 'Tradecraft', 
+    logo: '',
+    localLogo: tradecraftImages.carouselTradecraft,
+    redirectToBrand: 'brand-gentleman-spy', // Tradecraft redirects to Gentleman Spy page
+    description: 'Limited Edition Collector\'s Cologne for men, as featured in the movie "Gentleman Spy".',
+  },
   { id: 'brand-foreign-court', name: 'Foreign Court', logo: '' },
   { id: 'brand-chanel', name: 'Chanel', logo: 'https://logo.clearbit.com/chanel.com', disabled: true },
   { id: 'brand-rolex', name: 'Rolex', logo: 'https://logo.clearbit.com/rolex.com', disabled: true },
@@ -73,6 +157,17 @@ export const mockBrands: Brand[] = [
 ];
 
 export const mockProducts: Product[] = [
+  // Featured - Tradecraft
+  { 
+    id: 'prod-tradecraft', 
+    name: 'Tradecraft Limited Edition Cologne', 
+    brand: 'Tradecraft', 
+    price: 295, 
+    image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop', 
+    description: 'Limited Edition Collector\'s Cologne for men, as featured in the movie "Gentleman Spy".', 
+    category: 'Beauty' 
+  },
+  
   // Beauty
   { id: 'prod-001', name: 'N°5 Eau de Parfum', brand: 'Chanel', price: 125, image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop', description: 'The iconic fragrance.', category: 'Beauty' },
   { id: 'prod-beauty-2', name: 'Crème de la Mer', brand: 'La Mer', price: 380, image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop', description: 'The legendary moisturizing cream that heals dryness.', category: 'Beauty' },

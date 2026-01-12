@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, FlatList, Dimensions } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, FlatList, Dimensions, StatusBar } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import { useAppContext } from '../context';
 import { themes, typography, spacing, colors, borderRadius, shadows } from '../theme';
 import { RootStackParamList, Product } from '../types';
@@ -14,8 +15,14 @@ import { ProductCard } from '../components';
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type OnDemandRouteProp = RouteProp<RootStackParamList, 'OnDemandPlayer'>;
 
-const { width } = Dimensions.get('window');
-const VIDEO_HEIGHT = (width * 9) / 16;
+const getVideoDimensions = () => {
+  const { width, height } = Dimensions.get('window');
+  return {
+    width,
+    height: (width * 9) / 16,
+    screenHeight: height,
+  };
+};
 
 export default function OnDemandPlayerScreen() {
   const { state, dispatch } = useAppContext();
@@ -23,6 +30,8 @@ export default function OnDemandPlayerScreen() {
   const route = useRoute<OnDemandRouteProp>();
   const theme = themes[state.theme];
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [dimensions, setDimensions] = useState(getVideoDimensions());
 
   const video = mockOnDemandVideos.find(v => v.id === route.params.videoId) || mockOnDemandVideos[0];
   
@@ -35,6 +44,39 @@ export default function OnDemandPlayerScreen() {
       }
     }
   );
+
+  // Handle orientation changes
+  useEffect(() => {
+    const subscription = ScreenOrientation.addOrientationChangeListener((event) => {
+      const orientation = event.orientationInfo.orientation;
+      const isLandscape = 
+        orientation === ScreenOrientation.Orientation.LANDSCAPE_LEFT ||
+        orientation === ScreenOrientation.Orientation.LANDSCAPE_RIGHT;
+      
+      setIsFullscreen(isLandscape);
+      setDimensions(getVideoDimensions());
+    });
+
+    // Check initial orientation
+    ScreenOrientation.getOrientationAsync().then((orientation) => {
+      const isLandscape = 
+        orientation === ScreenOrientation.Orientation.LANDSCAPE_LEFT ||
+        orientation === ScreenOrientation.Orientation.LANDSCAPE_RIGHT;
+      setIsFullscreen(isLandscape);
+    });
+
+    return () => {
+      ScreenOrientation.removeOrientationChangeListener(subscription);
+    };
+  }, []);
+
+  // Update dimensions when screen size changes
+  useEffect(() => {
+    const subscription = Dimensions.addEventListener('change', () => {
+      setDimensions(getVideoDimensions());
+    });
+    return () => subscription.remove();
+  }, []);
 
   const handleBack = () => {
     navigation.goBack();
@@ -54,6 +96,37 @@ export default function OnDemandPlayerScreen() {
     setIsPlaying(!isPlaying);
   };
 
+  // Fullscreen landscape mode
+  if (isFullscreen) {
+    return (
+      <View style={styles.fullscreenContainer}>
+        <StatusBar hidden />
+        <TouchableOpacity activeOpacity={1} onPress={togglePlayPause} style={styles.fullscreenTouchable}>
+          <VideoView
+            player={player}
+            style={styles.fullscreenVideo}
+            contentFit="contain"
+            nativeControls={false}
+          />
+          {!isPlaying && (
+            <View style={styles.playOverlay}>
+              <View style={styles.playButton}>
+                <Ionicons name="play" size={60} color={colors.white} />
+              </View>
+            </View>
+          )}
+        </TouchableOpacity>
+        <TouchableOpacity 
+          style={styles.exitFullscreenButton} 
+          onPress={() => ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)}
+        >
+          <Ionicons name="contract-outline" size={24} color={colors.white} />
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  // Normal portrait mode
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]} edges={['top']}>
       {/* Header */}
@@ -64,13 +137,18 @@ export default function OnDemandPlayerScreen() {
         <Text style={[styles.headerTitle, { color: theme.colors.text }]} numberOfLines={1}>
           {video.title}
         </Text>
-        <View style={styles.placeholder} />
+        <TouchableOpacity 
+          style={styles.fullscreenButton}
+          onPress={() => ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT)}
+        >
+          <Ionicons name="expand-outline" size={24} color={theme.colors.text} />
+        </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* Video Player */}
         <TouchableOpacity activeOpacity={1} onPress={togglePlayPause}>
-          <View style={styles.videoContainer}>
+          <View style={[styles.videoContainer, { width: dimensions.width, height: dimensions.height }]}>
             <VideoView
               player={player}
               style={styles.video}
@@ -154,15 +232,16 @@ const styles = StyleSheet.create({
     fontWeight: typography.fontWeight.semibold,
     textAlign: 'center',
   },
-  placeholder: {
+  fullscreenButton: {
     width: 40,
+    height: 40,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
   },
   scrollView: {
     flex: 1,
   },
   videoContainer: {
-    width,
-    height: VIDEO_HEIGHT,
     backgroundColor: colors.black,
   },
   video: {
@@ -218,5 +297,27 @@ const styles = StyleSheet.create({
   },
   bottomPadding: {
     height: 100,
+  },
+  // Fullscreen styles
+  fullscreenContainer: {
+    flex: 1,
+    backgroundColor: colors.black,
+  },
+  fullscreenTouchable: {
+    flex: 1,
+  },
+  fullscreenVideo: {
+    flex: 1,
+  },
+  exitFullscreenButton: {
+    position: 'absolute',
+    top: 20,
+    right: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
