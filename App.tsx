@@ -28,6 +28,9 @@ function AppContent() {
           right: 0,
           height: insets.top,
           backgroundColor: theme.colors.headerBg,
+          // Add subtle border in light mode for better contrast
+          borderBottomWidth: state.theme === 'light' ? 1 : 0,
+          borderBottomColor: state.theme === 'light' ? theme.colors.border : 'transparent',
           zIndex: 1000,
         }}
       />
