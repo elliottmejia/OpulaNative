@@ -50,8 +50,10 @@ export default function BrandsScreen() {
           {hasLogo ? (
             <Image
               source={logoSource}
-              style={[styles.brandLogo, item.localLogo && styles.brandLogoFull]}
-              contentFit={item.localLogo ? "fill" : "contain"}
+              style={[styles.brandLogo, item.localLogo && styles.brandLogoFull,
+              { width: '100%', height: '150%' }
+              ]}
+              contentFit={item.localLogo ? "cover" : "fill"}
               transition={200}
             />
           ) : (
