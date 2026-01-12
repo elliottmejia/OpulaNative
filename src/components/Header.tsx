@@ -93,6 +93,9 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
             <Ionicons name="chevron-back" size={24} color={theme.colors.text} />
           </TouchableOpacity>
         )}
+        <TouchableOpacity onPress={handleSearch} style={styles.iconButton}>
+          <Ionicons name="search-outline" size={24} color={theme.colors.text} />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.centerSection}>
@@ -100,10 +103,6 @@ export default function Header({ title, showBack, showSettings = true }: HeaderP
       </View>
 
       <View style={styles.rightSection}>
-        <TouchableOpacity onPress={handleSearch} style={styles.iconButton}>
-          <Ionicons name="search-outline" size={24} color={theme.colors.text} />
-        </TouchableOpacity>
-
         <TouchableOpacity onPress={() => setShowCartMenu(true)} style={styles.iconButton}>
           <Ionicons name="cart-outline" size={24} color={theme.colors.text} />
           {state.cart.length > 0 && (
@@ -169,6 +168,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
+    gap: 8,
   },
   centerSection: {
     flex: 1,
